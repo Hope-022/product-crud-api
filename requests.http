@@ -9,3 +9,17 @@ Content-Type: application/json
 
 ### Get all products
 GET http://localhost:3000/products
+
+### Get one product
+GET http://localhost:3000/products/1
+
+### Update a product
+PUT http://localhost:3000/products/1
+Content-Type: application/json
+
+{
+  "price": 18000
+}
+
+### Delete a product
+DELETE http://localhost:3000/products/1

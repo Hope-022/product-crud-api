@@ -29,6 +29,36 @@ app.get("/products", (req, res) => {
   res.json(products);
 });
 
+// Get a product by ID
+app.get("/products/:id", (req, res) => {
+  const product = products.find((p) => p.id === Number(req.params.id));
+  if (!product) return res.status(404).json({ message: "Product not found" });
+
+  res.json(product);
+});
+
+// Update a product
+app.put("/products/:id", (req, res) => {
+  const product = products.find((p) => p.id === Number(req.params.id));
+  if (!product) return res.status(404).json({ message: "Product not found" });
+
+  const { name, price, description } = req.body;
+  product.name = name ?? product.name;
+  product.price = price ?? product.price;
+  product.description = description ?? product.description;
+
+  res.json(product);
+});
+
+// Delete a product
+app.delete("/products/:id", (req, res) => {
+  const index = products.findIndex((p) => p.id === Number(req.params.id));
+  if (index === -1) return res.status(404).json({ message: "Product not found" });
+
+  products.splice(index, 1);
+  res.status(204).send();
+});
+
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
 });
