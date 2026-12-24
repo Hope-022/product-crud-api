@@ -23,3 +23,9 @@ Content-Type: application/json
 
 ### Delete a product
 DELETE http://localhost:3000/products/1
+
+### Invalid product
+POST http://localhost:3000/products
+Content-Type: application/json
+
+{ "name": "", "price": -5 }
